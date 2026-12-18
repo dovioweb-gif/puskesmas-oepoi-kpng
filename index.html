@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puskesmas Oepoi Kupang</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #0b4f4a;
+      --teal-main: #0f766e;
+      --teal-soft: #14b8a6;
+      --amber-accent: #f59e0b;
+      --portal-bg: #eef4f7;
+    }
+
+    /* Fallback darurat jika Bootstrap CSS di HP gagal/terblokir CDN */
+    .d-none { display: none !important; }
+    .modal:not(.show) { display: none !important; }
+    .toast:not(.show) { display: none !important; }
+    .form-control, .form-select, .btn {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.18), transparent 36%),
+        radial-gradient(circle at 90% 82%, rgba(14, 165, 233, 0.14), transparent 36%),
+        linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 48%, #e0f2fe 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1f2937;
+      transition: background 0.35s ease;
+    }
+
+    body.mode-portal {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(15, 118, 110, 0.14), transparent 35%),
+        radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.12), transparent 32%),
+        linear-gradient(180deg, #e6eef2 0%, var(--portal-bg) 100%);
+    }
+
+    .navbar-oepoi {
+      background: linear-gradient(90deg, var(--teal-dark), var(--teal-main));
+      box-shadow: 0 6px 18px rgba(11, 79, 74, 0.24);
+    }
+
+    body.mode-portal .navbar-oepoi {
+      background: linear-gradient(90deg, #0f172a, #134e4a);
+    }
+
+    .hero-oepoi {
+      background:
+        linear-gradient(120deg, rgba(11, 79, 74, 0.9), rgba(15, 118, 110, 0.82)),
+        url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 74px 0;
+      border-radius: 0 0 34px 34px;
+      box-shadow: 0 12px 30px rgba(11, 79, 74, 0.2);
+    }
+
+    .portal-banner {
+      background: linear-gradient(120deg, #0f172a 0%, #0f766e 100%);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.13);
+    }
+
+    .layanan-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 12px;
+      font-weight: 600;
+      color: #0f766e;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(15, 118, 110, 0.15);
+    }
+
+    .nav-pills .nav-link.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    .modal-login-shell {
+      border: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(11, 79, 74, 0.34);
+    }
+
+    .login-aside {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.26), transparent 45%),
+        linear-gradient(160deg, #0b4f4a 0%, #0f766e 58%, #0f172a 100%);
+      color: #f0fdfa;
+      padding: 28px 24px;
+    }
+
+    .login-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .login-form-pane {
+      background: #f8fafc;
+      padding: 28px 24px;
+    }
+
+    .footer-oepoi {
+      background: #0b4f4a;
+      color: #ccfbf1;
+    }
+
+    body.mode-portal .footer-oepoi {
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 576px) {
+      .navbar-oepoi .navbar-brand {
+        font-size: 0.98rem;
+      }
+
+      .hero-oepoi {
+        padding: 46px 14px;
+        border-radius: 0 0 24px 24px;
+        text-align: center;
+      }
+
+      .hero-oepoi h1 {
+        font-size: 1.65rem;
+        line-height: 1.25;
+      }
+
+      .layanan-img {
+        height: 170px;
+      }
+
+      .form-control,
+      .form-select,
+      .btn {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-dark navbar-oepoi sticky-top">
+    <div class="container flex-nowrap gap-2">
+      <a class="navbar-brand fw-bold text-truncate" href="#top" onclick="kembaliKeBeranda(event)">
+        Puskesmas Oepoi Kupang
+      </a>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0" id="areaAuth"></div>
+    </div>
+  </nav>
+
+  <!-- TAMPILAN LUAR -->
+  <div id="tampilanLuar">
+    <header class="hero-oepoi">
+      <div class="container">
+        <span class="badge rounded-pill bg-warning text-dark mb-3 px-3 py-2 fw-semibold">
+          Layanan Kesehatan Primer • Kota Kupang
+        </span>
+        <h1 class="fw-bold display-5 mb-2">Informasi Puskesmas Oepoi Kupang</h1>
+        <p class="lead mb-4" style="max-width: 640px; color: #e6fffa;">
+          Cek jadwal poli, buat akun baru jika belum terdaftar, lalu masuk ke portal sesuai peran.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-warning fw-semibold px-4" onclick="bukaModalAuth('login')">
+            Masuk ke Portal
+          </button>
+          <button class="btn btn-light fw-semibold px-4" onclick="bukaModalAuth('daftar')">
+            Daftar Akun
+          </button>
+          <a href="#layananPublik" class="btn btn-outline-light px-4">Lihat Layanan</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="layananPublik" class="container py-5 flex-grow-1">
+      <div class="row g-3 align-items-end mb-4">
+        <div class="col-12 col-md-7">
+          <h2 class="fw-bold mb-1" style="color:#0f766e;">Layanan Utama</h2>
+          <p class="text-muted mb-0">Informasi jadwal pelayanan yang tersedia untuk masyarakat.</p>
+        </div>
+        <div class="col-12 col-md-5">
+          <input type="search" id="cariLayananPublik" class="form-control bg-white" placeholder="Cari poli (mis. Gigi, Umum, KIA)...">
+        </div>
+      </div>
+      <div class="row g-4" id="daftarLayananPublik"></div>
+    </main>
+  </div>
+
+  <!-- TAMPILAN DALAM -->
+  <main id="tampilanDalam" class="container py-4 flex-grow-1 d-none">
+    <section class="portal-banner mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-lg-7">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge bg-warning text-dark" id="badgePeranPortal">MODE PORTAL</span>
+            <span class="small text-info-emphasis" id="infoWaktuSesi"></span>
+          </div>
+          <h2 class="fw-bold mb-1" id="judulPortal">Halo, Alen Longo</h2>
+          <p class="mb-0 small" style="color:#cbd5e1;" id="subjudulPortal">
+            Anda berada di ruang akses internal simulasi Puskesmas Oepoi Kupang.
+          </p>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="row g-2 text-center">
+            <div class="col-6">
+              <div class="stat-box">
+                <div class="fs-4 fw-bold" id="statTotalLayanan">0</div>
+                <div class="small text-light">Total Layanan</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-box">
+                <div class="fs-4 fw-bold text-warning" id="statHakAkses">BACA</div>
+                <div class="small text-light">Hak Akses</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ul class="nav nav-pills gap-2 mb-4" id="tabPortal">
+      <li class="nav-item">
+        <button class="nav-link active" type="button" onclick="gantiTabPortal('ringkasan', this)">Ringkasan</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" type="button" onclick="gantiTabPortal('layanan', this)">Daftar Layanan</button>
+      </li>
+      <li class="nav-item d-none" id="tabItemAdmin">
+        <button class="nav-link" type="button" onclick="gantiTabPortal('admin', this)">Kelola Layanan (Admin)</button>
+      </li>
+    </ul>
+
+    <section id="kontenRingkasan" class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="card card-glass p-4 h-100">
+          <h4 class="fw-bold mb-3" style="color:#0f766e;">Panduan Akses Cepat</h4>
+          <div class="list-group list-group-flush">
+            <div class="list-group-item bg-transparent px-0">
+              <div class="fw-semibold">1. Cek Jadwal & Poli</div>
+              <div class="small text-muted">Buka tab <strong>Daftar Layanan</strong> untuk melihat seluruh layanan aktif.</div>
+            </div>
+            <div class="list-group-item bg-transparent px-0">
+              <div class="fw-semibold">2. Manajemen Data (Khusus Admin)</div>
+              <div class="small text-muted">Admin dapat menambah poli baru, menghapus layanan, atau mengembalikan data awal.</div>
+            </div>
+            <div class="list-group-item bg-transparent px-0">
+              <div class="fw-semibold">3. Keluar dari Portal</div>
+              <div class="small text-muted">Klik <strong>Logout</strong> di kanan atas untuk kembali ke tampilan luar publik.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="card card-glass p-4 h-100">
+          <h5 class="fw-bold mb-2" style="color:#0f766e;">Info Akun Aktif</h5>
+          <p class="small text-muted mb-3">Akun & sesi disimpan secara lokal di browser (<code>localStorage</code>).</p>
+          <div class="small mb-2"><strong>Nama:</strong> <span id="infoNamaAkun">-</span></div>
+          <div class="small mb-2"><strong>Username:</strong> <span id="infoUsernameAkun">-</span></div>
+          <div class="small mb-3"><strong>Peran:</strong> <span id="infoRoleAkun">-</span></div>
+          <button class="btn btn-outline-danger btn-sm w-100" onclick="logout()">Keluar ke Tampilan Luar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontenLayananPortal" class="d-none">
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-12 col-md-7">
+          <h4 class="fw-bold mb-0" style="color:#0f766e;">Daftar Layanan Terdaftar</h4>
+        </div>
+        <div class="col-12 col-md-5">
+          <input type="search" id="cariLayananPortal" class="form-control bg-white" placeholder="Filter layanan di portal...">
+        </div>
+      </div>
+      <div class="row g-4" id="daftarLayananPortal"></div>
+    </section>
+
+    <section id="kontenAdminPortal" class="d-none">
+      <div class="card card-glass p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h4 class="fw-bold mb-0" style="color:#0f766e;">Panel Admin — Tambah Layanan</h4>
+            <small class="text-muted">Perubahan langsung tersimpan di browser</small>
+          </div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="resetLayananDefault()">
+            Reset Data Awal
+          </button>
+        </div>
+        <form id="formTambahLayanan" class="row g-3">
+          <div class="col-12 col-md-4">
+            <label class="form-label small fw-semibold">Nama Poli / Layanan</label>
+            <input type="text" id="namaLayanan" class="form-control" placeholder="Contoh: Poli Lansia" required>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label small fw-semibold">Jadwal</label>
+            <input type="text" id="jadwalLayanan" class="form-control" placeholder="Senin–Jumat, 08:00–12:00" required>
+          </div>
+          <div class="col-12 col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-success w-100 fw-semibold">+ Tambah Layanan</button>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+            <input type="text" id="deskripsiLayanan" class="form-control" placeholder="Deskripsi layanan..." required>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-oepoi py-3 px-3 text-center small mt-auto">
+    &copy; 2026 Puskesmas Oepoi Kupang • Simulasi Portal Front-End
+  </footer>
+
+  <!-- Modal Login & Daftar Akun -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-login-shell">
+        <div class="row g-0">
+          <div class="col-12 col-md-5 login-aside d-flex flex-column justify-content-between">
+            <div>
+              <span class="login-badge mb-3">Akses Portal</span>
+              <h4 class="fw-bold mb-2">Puskesmas Oepoi Kupang</h4>
+              <p class="small mb-0" style="color:#ccfbf1;">
+                Belum punya akun? Buat akun pengguna baru lalu masuk ke portal secara langsung.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light border-opacity-25 small">
+              <div class="fw-semibold text-warning mb-2">Akses Cepat Demo</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-light" onclick="isiDemo('pengguna')">
+                  Isi Alen (Pengguna)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-warning" onclick="isiDemo('admin')">
+                  Isi Admin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-7 login-form-pane position-relative">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            <h5 class="fw-bold mb-1" style="color:#0b4f4a;" id="judulModalAuth">Masuk ke Akun</h5>
+            <p class="small text-muted mb-3" id="subjudulModalAuth">Pilih mode masuk atau daftar akun baru.</p>
+
+            <div class="btn-group w-100 mb-3" role="group">
+              <button type="button" class="btn btn-success fw-semibold" id="tabModeLogin" onclick="gantiModeAuth('login')">Masuk</button>
+              <button type="button" class="btn btn-outline-secondary fw-semibold" id="tabModeDaftar" onclick="gantiModeAuth('daftar')">Daftar Akun</button>
+            </div>
+
+            <div id="pesanError" class="alert alert-danger py-2 small d-none"></div>
+
+            <!-- Form Masuk -->
+            <form id="formLogin">
+              <div class="btn-group w-100 mb-3" role="group">
+                <button type="button" class="btn btn-outline-success btn-sm fw-semibold" id="pillPengguna" onclick="pilihRole('pengguna')">Pengguna</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" id="pillAdmin" onclick="pilihRole('admin')">Admin</button>
+              </div>
+              <select id="role" class="d-none" aria-hidden="true">
+                <option value="pengguna" selected>Pengguna</option>
+                <option value="admin">Admin</option>
+              </select>
+              <div class="mb-3">
+                <label for="username" class="form-label small fw-semibold">Username</label>
+                <input type="text" id="username" class="form-control bg-white" required>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label small fw-semibold">Password</label>
+                <input type="password" id="password" class="form-control bg-white" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100 fw-semibold">Masuk Sekarang</button>
+            </form>
+
+            <!-- Form Daftar Akun Baru -->
+            <form id="formDaftar" class="d-none">
+              <div class="mb-2">
+                <label for="daftarNama" class="form-label small fw-semibold">Nama Lengkap</label>
+                <input type="text" id="daftarNama" class="form-control bg-white" placeholder="Contoh: Rina Pati" required>
+              </div>
+              <div class="mb-2">
+                <label for="daftarUsername" class="form-label small fw-semibold">Username Baru</label>
+                <input type="text" id="daftarUsername" class="form-control bg-white" placeholder="Huruf/angka tanpa spasi" required>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6">
+                  <label for="daftarPassword" class="form-label small fw-semibold">Password</label>
+                  <input type="password" id="daftarPassword" class="form-control bg-white" minlength="6" required>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="daftarKonfirmasi" class="form-label small fw-semibold">Ulangi Password</label>
+                  <input type="password" id="daftarKonfirmasi" class="form-control bg-white" minlength="6" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-warning text-dark w-100 fw-semibold">Buat Akun & Masuk</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastNotif" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body small" id="teksToast">Berhasil</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const AKUN_BAWAAN = [
+      { role: "pengguna", username: "alen", password: "123456", nama: "Alen Longo" },
+      { role: "admin", username: "admin", password: "admin123", nama: "Admin Puskesmas Oepoi" }
+    ];
+
+    const LAYANAN_AWAL = [
+      {
+        nama: "Poli Umum",
+        deskripsi: "Pemeriksaan kesehatan umum, konsultasi dokter, dan pengobatan dasar.",
+        jadwal: "Senin – Sabtu, 07:30 – 13:00 WITA",
+        gambar: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
+      },
+      {
+        nama: "Poli Gigi & Mulut",
+        deskripsi: "Pemeriksaan gigi, penambalan, pencabutan, dan pembersihan karang gigi.",
+        jadwal: "Senin – Jumat, 08:00 – 12:00 WITA",
+        gambar: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80"
+      },
+      {
+        nama: "Poli KIA & KB",
+        deskripsi: "Pelayanan ibu hamil, imunisasi anak, dan konsultasi keluarga berencana.",
+        jadwal: "Senin – Sabtu, 07:30 – 12:30 WITA",
+        gambar: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80"
+      },
+      {
+        nama: "Laboratorium",
+        deskripsi: "Pemeriksaan darah rutin, gula darah, kolesterol, dan tes penunjang.",
+        jadwal: "Senin – Sabtu, 08:00 – 12:00 WITA",
+        gambar: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80"
+      }
+    ];
+
+    const modalEl = document.getElementById("modalLogin");
+    const toastEl = document.getElementById("toastNotif");
+    const modalLogin = (window.bootstrap && bootstrap.Modal) ? new bootstrap.Modal(modalEl) : null;
+    const toastNotif = (window.bootstrap && bootstrap.Toast) ? new bootstrap.Toast(toastEl, { delay: 2400 }) : null;
+
+    function tampilModal() {
+      if (modalLogin) {
+        modalLogin.show();
+      } else {
+        modalEl.classList.add("show");
+        modalEl.style.display = "block";
+      }
+    }
+
+    function tutupModal() {
+      if (modalLogin) {
+        modalLogin.hide();
+      } else {
+        modalEl.classList.remove("show");
+        modalEl.style.display = "none";
+      }
+    }
+
+    function tampilToast(pesan) {
+      document.getElementById("teksToast").textContent = pesan;
+      if (toastNotif) {
+        toastNotif.show();
+      } else {
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+    }
+
+    function ambilDaftarAkun() {
+      const raw = localStorage.getItem("akun_oepoi");
+      if (raw) return JSON.parse(raw);
+      localStorage.setItem("akun_oepoi", JSON.stringify(AKUN_BAWAAN));
+      return [...AKUN_BAWAAN];
+    }
+
+    function ambilSesi() {
+      const raw = localStorage.getItem("sesi_oepoi");
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function ambilLayanan() {
+      const raw = localStorage.getItem("layanan_oepoi");
+      if (raw) return JSON.parse(raw);
+      localStorage.setItem("layanan_oepoi", JSON.stringify(LAYANAN_AWAL));
+      return LAYANAN_AWAL;
+    }
+
+    function gantiModeAuth(mode) {
+      const isDaftar = mode === "daftar";
+      document.getElementById("formLogin").classList.toggle("d-none", isDaftar);
+      document.getElementById("formDaftar").classList.toggle("d-none", !isDaftar);
+      document.getElementById("tabModeLogin").className = isDaftar ? "btn btn-outline-secondary fw-semibold" : "btn btn-success fw-semibold";
+      document.getElementById("tabModeDaftar").className = isDaftar ? "btn btn-warning text-dark fw-semibold" : "btn btn-outline-secondary fw-semibold";
+      document.getElementById("judulModalAuth").textContent = isDaftar ? "Buat Akun Baru" : "Masuk ke Akun";
+      document.getElementById("subjudulModalAuth").textContent = isDaftar
+        ? "Daftar sebagai pengguna untuk mengakses portal layanan."
+        : "Pilih peran lalu masukkan kredensial.";
+      document.getElementById("pesanError").classList.add("d-none");
+    }
+
+    function bukaModalAuth(mode) {
+      gantiModeAuth(mode);
+      tampilModal();
+    }
+
+    function pilihRole(role) {
+      document.getElementById("role").value = role;
+      const pillPengguna = document.getElementById("pillPengguna");
+      const pillAdmin = document.getElementById("pillAdmin");
+      if (role === "admin") {
+        pillAdmin.className = "btn btn-warning text-dark btn-sm fw-semibold";
+        pillPengguna.className = "btn btn-outline-secondary btn-sm fw-semibold";
+      } else {
+        pillPengguna.className = "btn btn-success btn-sm fw-semibold";
+        pillAdmin.className = "btn btn-outline-secondary btn-sm fw-semibold";
+      }
+    }
+
+    function isiDemo(role) {
+      gantiModeAuth("login");
+      pilihRole(role);
+      const akun = AKUN_BAWAAN.find(a => a.role === role);
+      document.getElementById("username").value = akun.username;
+      document.getElementById("password").value = akun.password;
+      document.getElementById("pesanError").classList.add("d-none");
+    }
+
+    function gantiTabPortal(namaTab, el) {
+      document.querySelectorAll("#tabPortal .nav-link").forEach(btn => btn.classList.remove("active"));
+      if (el) el.classList.add("active");
+
+      document.getElementById("kontenRingkasan").classList.toggle("d-none", namaTab !== "ringkasan");
+      document.getElementById("kontenLayananPortal").classList.toggle("d-none", namaTab !== "layanan");
+      document.getElementById("kontenAdminPortal").classList.toggle("d-none", namaTab !== "admin");
+    }
+
+    function kembaliKeBeranda(e) {
+      if (!ambilSesi()) return;
+      e.preventDefault();
+      gantiTabPortal("ringkasan", document.querySelector("#tabPortal .nav-link"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function simpanSesi(akun) {
+      const waktu = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      localStorage.setItem("sesi_oepoi", JSON.stringify({
+        role: akun.role,
+        username: akun.username,
+        nama: akun.nama,
+        waktu
+      }));
+    }
+
+    function logout() {
+      localStorage.removeItem("sesi_oepoi");
+      renderSemua();
+      tampilToast("Anda keluar ke tampilan luar.");
+    }
+
+    function hapusLayanan(index) {
+      const sesi = ambilSesi();
+      if (!sesi || sesi.role !== "admin") return;
+      const data = ambilLayanan();
+      const dihapus = data[index]?.nama || "Layanan";
+      data.splice(index, 1);
+      localStorage.setItem("layanan_oepoi", JSON.stringify(data));
+      renderSemua();
+      tampilToast(`${dihapus} dihapus.`);
+    }
+
+    function resetLayananDefault() {
+      const sesi = ambilSesi();
+      if (!sesi || sesi.role !== "admin") return;
+      localStorage.setItem("layanan_oepoi", JSON.stringify(LAYANAN_AWAL));
+      renderSemua();
+      tampilToast("Data layanan dikembalikan ke awal.");
+    }
+
+    function buatKartuLayanan(data, isAdmin) {
+      if (!data.length) {
+        return `<div class="col-12"><div class="card card-glass p-4 text-center text-muted">Tidak ada layanan yang cocok.</div></div>`;
+      }
+      return data.map(({ item, index }) => `
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-glass h-100 overflow-hidden">
+            <img src="${item.gambar}" alt="${item.nama}" class="layanan-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold" style="color:#0f766e;">${item.nama}</h5>
+              <p class="card-text small text-muted flex-grow-1">${item.deskripsi}</p>
+              <div class="small fw-semibold text-secondary">${item.jadwal}</div>
+              ${isAdmin ? `<button class="btn btn-outline-danger btn-sm mt-3" onclick="hapusLayanan(${index})">Hapus</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLayanan() {
+      const sesi = ambilSesi();
+      const isAdmin = sesi && sesi.role === "admin";
+      const semua = ambilLayanan().map((item, index) => ({ item, index }));
+
+      const qPublik = (document.getElementById("cariLayananPublik")?.value || "").toLowerCase().trim();
+      const hasilPublik = semua.filter(({ item }) =>
+        item.nama.toLowerCase().includes(qPublik) || item.deskripsi.toLowerCase().includes(qPublik)
+      );
+      document.getElementById("daftarLayananPublik").innerHTML = buatKartuLayanan(hasilPublik, false);
+
+      const qPortal = (document.getElementById("cariLayananPortal")?.value || "").toLowerCase().trim();
+      const hasilPortal = semua.filter(({ item }) =>
+        item.nama.toLowerCase().includes(qPortal) || item.deskripsi.toLowerCase().includes(qPortal)
+      );
+      document.getElementById("daftarLayananPortal").innerHTML = buatKartuLayanan(hasilPortal, isAdmin);
+
+      document.getElementById("statTotalLayanan").textContent = semua.length;
+    }
+
+    function renderAuth() {
+      const sesi = ambilSesi();
+      const areaAuth = document.getElementById("areaAuth");
+      const tampilanLuar = document.getElementById("tampilanLuar");
+      const tampilanDalam = document.getElementById("tampilanDalam");
+      const tabItemAdmin = document.getElementById("tabItemAdmin");
+
+      if (sesi) {
+        document.body.classList.add("mode-portal");
+        tampilanLuar.classList.add("d-none");
+        tampilanDalam.classList.remove("d-none");
+
+        const isAdmin = sesi.role === "admin";
+        tabItemAdmin.classList.toggle("d-none", !isAdmin);
+
+        document.getElementById("badgePeranPortal").textContent = isAdmin ? "ADMIN PORTAL" : "PENGGUNA PORTAL";
+        document.getElementById("badgePeranPortal").className = isAdmin ? "badge bg-warning text-dark" : "badge bg-info text-dark";
+        document.getElementById("judulPortal").textContent = `Halo, ${sesi.nama}`;
+        document.getElementById("subjudulPortal").textContent = isAdmin
+          ? "Anda dapat menambah, menghapus, atau mereset daftar layanan Puskesmas."
+          : "Anda dapat menelusuri jadwal dan informasi layanan aktif Puskesmas.";
+        document.getElementById("infoWaktuSesi").textContent = `Login: ${sesi.waktu || "-"}`;
+        document.getElementById("statHakAkses").textContent = isAdmin ? "CRUD" : "BACA";
+        document.getElementById("infoNamaAkun").textContent = sesi.nama;
+        document.getElementById("infoUsernameAkun").textContent = sesi.username;
+        document.getElementById("infoRoleAkun").textContent = sesi.role;
+
+        const tombolAdmin = isAdmin
+          ? `<button class="btn btn-warning btn-sm fw-semibold" onclick="gantiTabPortal('admin', document.querySelector('#tabItemAdmin .nav-link'))">Kelola</button>`
+          : "";
+        areaAuth.innerHTML = `${tombolAdmin}<button class="btn btn-light btn-sm fw-semibold" onclick="logout()">Logout</button>`;
+      } else {
+        document.body.classList.remove("mode-portal");
+        tampilanLuar.classList.remove("d-none");
+        tampilanDalam.classList.add("d-none");
+        tabItemAdmin.classList.add("d-none");
+        gantiTabPortal("ringkasan", document.querySelector("#tabPortal .nav-link"));
+        areaAuth.innerHTML = `
+          <button class="btn btn-outline-light btn-sm fw-semibold" onclick="bukaModalAuth('daftar')">Daftar</button>
+          <button class="btn btn-warning btn-sm fw-semibold" onclick="bukaModalAuth('login')">Login</button>
+        `;
+      }
+    }
+
+    function renderSemua() {
+      renderAuth();
+      renderLayanan();
+    }
+
+    document.getElementById("formLogin").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const role = document.getElementById("role").value;
+      const username = document.getElementById("username").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const err = document.getElementById("pesanError");
+
+      const akun = ambilDaftarAkun().find(
+        a => a.role === role && a.username.toLowerCase() === username && a.password === password
+      );
+
+      if (akun) {
+        simpanSesi(akun);
+        err.classList.add("d-none");
+        this.reset();
+        pilihRole("pengguna");
+        tutupModal();
+        renderSemua();
+        tampilToast(`Masuk sebagai ${akun.nama}.`);
+      } else {
+        err.textContent = "Username, password, atau peran tidak sesuai.";
+        err.classList.remove("d-none");
+      }
+    });
+
+    document.getElementById("formDaftar").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = document.getElementById("daftarNama").value.trim();
+      const username = document.getElementById("daftarUsername").value.trim().toLowerCase();
+      const password = document.getElementById("daftarPassword").value;
+      const konfirmasi = document.getElementById("daftarKonfirmasi").value;
+      const err = document.getElementById("pesanError");
+
+      if (!/^[a-z0-9._-]+$/i.test(username)) {
+        err.textContent = "Username hanya boleh memakai huruf, angka, titik, garis bawah, atau strip.";
+        err.classList.remove("d-none");
+        return;
+      }
+
+      if (password !== konfirmasi) {
+        err.textContent = "Konfirmasi password tidak sama.";
+        err.classList.remove("d-none");
+        return;
+      }
+
+      const daftar = ambilDaftarAkun();
+      if (daftar.some(a => a.username.toLowerCase() === username)) {
+        err.textContent = "Username sudah digunakan. Silakan pilih username lain.";
+        err.classList.remove("d-none");
+        return;
+      }
+
+      const akunBaru = { role: "pengguna", username, password, nama };
+      daftar.push(akunBaru);
+      localStorage.setItem("akun_oepoi", JSON.stringify(daftar));
+      simpanSesi(akunBaru);
+
+      err.classList.add("d-none");
+      this.reset();
+      gantiModeAuth("login");
+      tutupModal();
+      renderSemua();
+      tampilToast(`Akun ${nama} berhasil dibuat.`);
+    });
+
+    document.getElementById("formTambahLayanan").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const sesi = ambilSesi();
+      if (!sesi || sesi.role !== "admin") return;
+
+      const data = ambilLayanan();
+      const nama = document.getElementById("namaLayanan").value.trim();
+      data.unshift({
+        nama,
+        jadwal: document.getElementById("jadwalLayanan").value.trim(),
+        deskripsi: document.getElementById("deskripsiLayanan").value.trim(),
+        gambar: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
+      });
+      localStorage.setItem("layanan_oepoi", JSON.stringify(data));
+      this.reset();
+      renderSemua();
+      tampilToast(`${nama} ditambahkan.`);
+    });
+
+    document.getElementById("cariLayananPublik").addEventListener("input", renderLayanan);
+    document.getElementById("cariLayananPortal").addEventListener("input", renderLayanan);
+
+    pilihRole("pengguna");
+    renderSemua();
+  </script>
+</body>
+</html>
